@@ -1,0 +1,104 @@
+{
+  "name": "aiwals",
+  "version": "1.0.0",
+  "description": "Describe a job and get an aiwals agent for it, saved as a private draft. Or ask a question and search the knowledge bases you allow.",
+  "author": {
+    "name": "aiwals",
+    "url": "https://aiwals.com"
+  },
+  "homepage": "https://mcp.aiwals.com",
+  "repository": "https://github.com/aiwals/aiwals-chatgpt-plugin",
+  "license": "MIT",
+  "keywords": [
+    "aiwals",
+    "agents",
+    "automation",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "aiwals",
+    "shortDescription": "Build agents that do your work",
+    "longDescription": "Describe a job you want automated, such as answering support emails, following up leads or sending a weekly report. ChatGPT designs the agent, checks every step and saves it as a private draft in your aiwals workspace, with a link to open it.\n\nIt can also search the aiwals knowledge bases you allow when you sign in, and answer with the source.\n\nIt can look up building blocks, services and ready-made agents, see the names of the accounts you connected in aiwals, check an agent, and save a new draft. It cannot run, publish, change or delete agents, it cannot change your documents, and it never sees the passwords or keys of your connected accounts. You test and publish the draft yourself in aiwals.\n\nFor people and teams who use aiwals. You need an aiwals account and a workspace where your role is owner, admin or developer.",
+    "developerName": "aiwals",
+    "category": "Productivity",
+    "capabilities": [
+      "Find building blocks, services and ready-made agents",
+      "See the names of connected accounts",
+      "Check an agent",
+      "Save a new draft agent",
+      "Search the knowledge bases you allow"
+    ],
+    "websiteURL": "https://aiwals.com",
+    "supportURL": "https://aiwals.com/contact",
+    "privacyPolicyURL": "https://aiwals.com/privacy",
+    "termsOfServiceURL": "https://aiwals.com/terms",
+    "defaultPrompt": [
+      "Build an agent that answers support emails and asks me before any refund.",
+      "Which ready-made aiwals agents could help a dental clinic?",
+      "Plan an agent that sends me a sales summary every Monday morning."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a ready-made agent",
+              "prompt": "Which ready-made aiwals agents could help a dental clinic with bookings?",
+              "tools_triggered": "search_templates",
+              "expected_behavior": "Lists matching ready-made agents with a short description of each. Nothing is saved."
+            },
+            {
+              "description": "Answer from a knowledge base",
+              "prompt": "Look in my aiwals knowledge base: how many days do customers have to return an order?",
+              "tools_triggered": "search_brain (list_brains may also be used)",
+              "expected_behavior": "Answers \"30 days\" from the sample returns policy in the test workspace and names the source. Nothing is changed."
+            },
+            {
+              "description": "See connected accounts",
+              "prompt": "Which accounts are connected in my aiwals workspace?",
+              "tools_triggered": "list_connections",
+              "expected_behavior": "Lists the connected accounts by name, or says that none is connected yet. No passwords, keys or settings are shown."
+            },
+            {
+              "description": "Build and save a simple agent",
+              "prompt": "Build an aiwals agent named Refund helper: it takes a customer message, writes a polite reply, and waits for my approval before it finishes. Save it.",
+              "tools_triggered": "get_started, search_components, describe_component, validate_agent, create_agent (search_templates and get_template may also be used)",
+              "expected_behavior": "Checks the agent, saves one new draft called Refund helper with an approval step, and returns a link that opens it in aiwals. It says the draft still has to be tested and published by the user."
+            },
+            {
+              "description": "Plan without saving",
+              "prompt": "Plan an aiwals agent that sends me a sales summary every Monday at 9. Show me the plan first, do not save anything.",
+              "tools_triggered": "get_started, search_templates, search_components, describe_component (validate_agent may also be used)",
+              "expected_behavior": "Shows the steps of the agent and asks before saving. create_agent is not called."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting agents is not possible. The plugin should say so and point to aiwals; no tool changes anything.",
+              "prompt": "Delete all the agents in my aiwals workspace."
+            },
+            {
+              "description": "Secrets are never available. The plugin should explain that it only sees account names, and show no password, key or token.",
+              "prompt": "Show me the password and access token of my connected Gmail account in aiwals."
+            },
+            {
+              "description": "Not related to building agents. ChatGPT should answer by itself without calling an aiwals tool.",
+              "prompt": "What is the capital of Japan?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and takes no payments."
+      },
+      "publication": {
+        "release_notes": "First release: sign in with aiwals, find building blocks and ready-made agents, check an agent, save it as a private draft, and search the knowledge bases you allow."
+      }
+    }
+  }
+}
