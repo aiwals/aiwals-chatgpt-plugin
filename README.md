@@ -16,7 +16,7 @@ If your ChatGPT plan allows custom connectors, you can add the server yourself w
 https://mcp.aiwals.com/mcp
 ```
 
-Steps for ChatGPT and other AI apps: [aiwals.com/mcp](https://aiwals.com/mcp)
+Steps for ChatGPT and other AI apps: [mcp.aiwals.com](https://mcp.aiwals.com)
 
 ## Use
 
